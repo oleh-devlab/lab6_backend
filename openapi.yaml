@@ -17,6 +17,8 @@ info:
     identifier: ISC
 
 servers:
+  - url: /
+    description: Хост, з якого відкрито документацію
   - url: http://localhost:8080
     description: Локальний запуск через docker compose
 
