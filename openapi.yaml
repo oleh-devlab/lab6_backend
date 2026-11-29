@@ -119,12 +119,11 @@ paths:
           $ref: '#/components/responses/ValidationError'
 
   /api/links/{code}:
-    parameters:
-      - $ref: '#/components/parameters/Code'
-
     get:
       tags: [links]
       operationId: getLink
+      parameters:
+        - $ref: '#/components/parameters/Code'
       summary: Отримати інформацію про посилання
       responses:
         '200':
@@ -139,6 +138,8 @@ paths:
     patch:
       tags: [links]
       operationId: updateLink
+      parameters:
+        - $ref: '#/components/parameters/Code'
       summary: Змінити оригінальну адресу
       description: |
         Змінює лише цільову адресу. Код, дата створення і лічильник
@@ -164,6 +165,8 @@ paths:
     delete:
       tags: [links]
       operationId: deleteLink
+      parameters:
+        - $ref: '#/components/parameters/Code'
       summary: Видалити посилання
       responses:
         '204':
@@ -172,12 +175,11 @@ paths:
           $ref: '#/components/responses/NotFound'
 
   /{code}:
-    parameters:
-      - $ref: '#/components/parameters/Code'
-
     get:
       tags: [redirect]
       operationId: followLink
+      parameters:
+        - $ref: '#/components/parameters/Code'
       summary: Перейти за коротким посиланням
       description: |
         Збільшує лічильник переходів і перенаправляє на оригінальну адресу.
