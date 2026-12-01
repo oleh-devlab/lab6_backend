@@ -22,10 +22,15 @@ DB_PASSWORD=ваш_пароль
 DB_NAME=shortener
 DB_PORT=5432
 NODE_DOCKER_PORT=8080
+NODE_LOCAL_PORT=8080
 ```
 
 `DB_HOST=db` — ім'я сервісу бази в `compose.yaml`; якщо запускати сервер
 без Docker, потрібно `localhost`.
+
+`NODE_LOCAL_PORT` — порт на хості, за яким доступний сервер (якщо не задано — 8080);
+`NODE_DOCKER_PORT` — порт, на якому сервер слухає всередині контейнера.
+Нижче вказано адреси для порту 8080.
 
 Сервер доступний за адресою <http://localhost:8080>.
 
